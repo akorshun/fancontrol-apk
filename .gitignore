@@ -1,0 +1,12 @@
+# Build artefacts
+build-*/
+out/
+*.apk
+*.ipk
+
+# Editor
+*.swp
+*~
+.DS_Store
+.idea/
+.vscode/

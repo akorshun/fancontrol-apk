@@ -1,0 +1,54 @@
+--- a/fancontrol/Makefile	2026-05-02 13:18:16.083756170 +0000
++++ b/fancontrol/Makefile	2026-05-02 13:18:30.827720714 +0000
+@@ -4,7 +4,6 @@
+ PKG_VERSION:=1
+ PKG_RELEASE:=3
+ 
+-
+ PKG_LICENSE:=MIT
+ PKG_LICENSE_FILES:=LICENSE
+ PKG_MAINTAINER:=JiaY-shi <shi05275@163.com>
+@@ -20,7 +19,12 @@
+ endef
+ 
+ define Package/fancontrol/description
+-  FanControl for OpenWRT.
++  Simple universal fan controller for OpenWRT.
++  Reads thermal zone temperature and adjusts cooling_device PWM/state accordingly.
++endef
++
++define Package/fancontrol/conffiles
++/etc/config/fancontrol
+ endef
+ 
+ define Build/Prepare
+@@ -28,14 +32,18 @@
+ 	$(CP) ./src/* $(PKG_BUILD_DIR)
+ endef
+ 
++# Pass cross-compiler and target flags down to the inner Makefile.
+ MAKE_FLAGS += \
++	CC="$(TARGET_CC)" \
++	CFLAGS="$(TARGET_CFLAGS) -Wall -fomit-frame-pointer" \
++	LDFLAGS="$(TARGET_LDFLAGS)" \
+ 	-C $(PKG_BUILD_DIR)
+ 
+ define Package/fancontrol/install
+ 	$(INSTALL_DIR) $(1)/usr/bin
+ 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/fancontrol $(1)/usr/bin/fancontrol
+ 	$(INSTALL_DIR) $(1)/etc/config
+-	$(INSTALL_BIN) ./files/fancontrol.config $(1)/etc/config/fancontrol
++	$(INSTALL_CONF) ./files/fancontrol.config $(1)/etc/config/fancontrol
+ 	$(INSTALL_DIR) $(1)/etc/init.d
+ 	$(INSTALL_BIN) ./files/fancontrol.init $(1)/etc/init.d/fancontrol
+ endef
+--- a/fancontrol/src/Makefile	2026-05-02 13:18:16.086778002 +0000
++++ b/fancontrol/src/Makefile	2026-05-02 13:18:30.842164221 +0000
+@@ -1,5 +1,5 @@
+-CC         := gcc
+-CFLAGS     := -O3 -Wall -fomit-frame-pointer
++CC         ?= gcc
++CFLAGS     ?= -O3 -Wall -fomit-frame-pointer
+ 
+ all: fancontrol
+ 
