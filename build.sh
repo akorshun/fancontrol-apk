@@ -13,11 +13,13 @@
 #   UPSTREAM_REF   default: main
 #
 # Prerequisites on the build host (Debian/Ubuntu):
-#   sudo apt-get install -y build-essential ccache ecj fastjar file g++ gawk \
-#     gettext git java-propose-classpath libelf-dev libncurses-dev \
-#     libncursesw5-dev libssl-dev python3 python3-dev python3-distutils \
-#     python3-setuptools python3-pyelftools rsync subversion swig time \
-#     unzip wget xsltproc zlib1g-dev zstd patch
+#   sudo apt-get install -y build-essential ccache file gawk gettext git \
+#     libelf-dev libncurses-dev libssl-dev python3 python3-setuptools \
+#     python3-pyelftools rsync subversion swig time unzip wget xsltproc \
+#     zlib1g-dev zstd patch
+#
+# Note: on Ubuntu 24.04 (Noble) `python3-distutils` is gone — distutils is
+# now part of python3 itself. Don't add it back.
 
 set -euo pipefail
 
