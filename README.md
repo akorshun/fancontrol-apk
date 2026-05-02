@@ -123,6 +123,15 @@ done
 
 Then `uci set fancontrol.settings.fan_file=...; uci commit fancontrol`.
 
+For example here output on Rock 5T (RK3588)
+
+    /sys/class/hwmon/hwmon11/
+edit config like this:
+
+    uci set fancontrol.settings.fan_file='/sys/class/hwmon/hwmon11/pwm1'
+    uci commit fancontrol
+    /etc/init.d/fancontrol restart
+
 ## License
 
 MIT, inherited from upstream `fildunsky/fancontrol`. See
